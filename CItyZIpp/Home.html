@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CityZipp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-start:#0571A6; /* top blue */
+      --bg-end:#0C1C26;   /* bottom navy */
+      --brand:#FFB300;    /* accent yellow */
+      --text:#E9F2F8;
+      --muted:#BFD3E0;
+      --white:#ffffff;
+      --nav-pill:#0e3951aa;
+      --btn-dark:#0f3346;
+      --btn-outline:#e7eef3;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 20% 0%, #0a5b86 0%, rgba(10,91,134,0) 60%),
+                  linear-gradient(180deg,var(--bg-start),var(--bg-end));
+      overflow-x:hidden;
+    }
+
+    /* Layout */
+    .container{max-width:1100px;margin:0 auto;padding:24px 24px 72px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+
+    /* Logo */
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+    .logo-mark{width:28px;height:28px;border-radius:7px;background:var(--brand);display:grid;place-items:center;color:#0f2530;font-weight:900}
+    .logo span{font-size:22px}
+    .logo .brand{color:var(--brand)}
+
+    /* Nav */
+    .nav{
+      flex:1;display:flex;justify-content:center
+    }
+    .nav-pill{
+      backdrop-filter: blur(8px);
+      background:var(--nav-pill);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:999px;
+      padding:10px 16px;
+      display:flex;gap:18px;align-items:center;
+      box-shadow:0 10px 24px rgba(0,0,0,.18) inset, 0 4px 24px rgba(0,0,0,.18);
+    }
+    .nav-pill a{
+      color:var(--btn-outline);
+      text-decoration:none;font-weight:500;font-size:14px;opacity:.9
+    }
+    .nav-pill a:hover{opacity:1}
+
+    /* Auth buttons */
+    .actions{display:flex;align-items:center;gap:12px}
+    .btn{appearance:none;border:none;cursor:pointer;font-weight:600;border-radius:10px;padding:10px 18px;font-size:14px}
+    .btn-ghost{background:var(--white);color:#0b2a38}
+    .btn-ghost:hover{filter:brightness(0.98)}
+    .btn-outline{background:transparent;border:1.5px solid var(--white);color:var(--white)}
+    .btn-outline:hover{background:rgba(255,255,255,.08)}
+
+    /* Hero */
+    .hero{padding-top:80px;text-align:center}
+    .eyebrow{display:none}
+    h1{margin:0 auto;max-width:900px;font-weight:800;line-height:1.08;letter-spacing:.2px}
+    .h1-line1{font-size:clamp(28px,3.6vw,64px)}
+    .h1-line2{font-size:clamp(28px,3.6vw,64px);margin-top:10px}
+    .highlight{color:var(--brand);text-shadow:0 2px 0 rgba(0,0,0,.14)}
+
+    .sub{max-width:780px;margin:18px auto 28px;color:var(--muted);font-size:18px;line-height:1.6}
+
+    .cta{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+    .cta .btn-primary{background:var(--brand);color:#0b2530}
+    .cta .btn-primary:hover{filter:brightness(0.98)}
+    .cta .btn-secondary{background:transparent;border:2px solid rgba(255,255,255,.25);color:var(--text)}
+    .cta .btn-secondary:hover{background:rgba(255,255,255,.06)}
+
+    /* Social proof */
+    .proof{margin-top:26px;display:flex;flex-direction:column;align-items:center;gap:10px}
+    .avatars{display:flex}
+    .avatar{width:38px;height:38px;border-radius:999px;border:2px solid #09212c;margin-left:-8px;overflow:hidden}
+    .avatar:first-child{margin-left:0}
+    .rating{display:flex;align-items:center;gap:8px;color:#cfe2ef}
+    .stars{display:flex;gap:3px}
+    .stars svg{width:16px;height:16px}
+
+    /* Footer gradient fade at bottom for style */
+    .fade{height:300px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.35));position:fixed;inset:auto 0 0}
+
+    /* Responsive tweaks */
+    @media (max-width:840px){
+      header{flex-wrap:wrap;gap:14px}
+      .nav{order:3;width:100%}
+      .nav-pill{justify-content:center}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="logo" href="#">
+        <span>City<span class="brand">Zipp</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <div class="nav-pill">
+          <a href="#">Home</a>
+          <a href="#">How It Works</a>
+          <a href="#">Locations</a>
+          <a href="#">FAQ</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </nav>
+
+      <div class="actions">
+        <button class="btn btn-ghost" type="button">Login</button>
+        <button class="btn btn-outline" type="button">Sign up</button>
+      </div>
+    </header>
+
+    <section class="hero" role="banner">
+      <h1>
+        <div class="h1-line1">Zip Through Bacolod in</div>
+        <div class="h1-line2">Style with <span class="highlight">CityZipp</span></div>
+      </h1>
+      <p class="sub">Explore the city your way — fast, fun, and eco‑friendly scooter rentals that take you wherever Bacolod vibes lead you.</p>
+      <div class="cta">
+        <button class="btn btn-primary">Book a ride</button>
+        <button class="btn btn-secondary">Learn more</button>
+      </div>
+
+      <div class="proof">
+        <div class="avatars" aria-hidden="true">
+          <img class="avatar" src="https://i.pravatar.cc/76?img=64" alt="User avatar 1"/>
+          <img class="avatar" src="https://i.pravatar.cc/76?img=12" alt="User avatar 2"/>
+          <img class="avatar" src="https://i.pravatar.cc/76?img=32" alt="User avatar 3"/>
+          <img class="avatar" src="https://i.pravatar.cc/76?img=48" alt="User avatar 4"/>
+          <img class="avatar" src="https://i.pravatar.cc/76?img=5" alt="User avatar 5"/>
+        </div>
+        <div class="rating">
+          <div class="stars" aria-label="4.5 star rating">
+            <!-- 5 stars -->
+            <svg viewBox="0 0 24 24" fill="#FFB300" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFB300" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFB300" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFB300" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            <svg viewBox="0 0 24 24" fill="#FFB300" aria-hidden="true"><defs><linearGradient id="half"><stop offset="50%" stop-color="#FFB300"/><stop offset="50%" stop-color="#6e6e6e"/></linearGradient></defs><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" fill="url(#half)"/></svg>
+          </div>
+          <span>| Rated by 100+ Users</span>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="fade" aria-hidden="true"></div>
+</body>
+</html>
